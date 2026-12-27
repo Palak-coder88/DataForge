@@ -39,7 +39,7 @@ function setMode(nextMode) {
   submitLabel.textContent = signup ? 'Create account ' : 'Sign in '
   password.autocomplete = signup ? 'new-password' : 'current-password'
   password.placeholder = signup ? 'Choose a password' : 'Enter your password'
-  if (signup) password.minLength = 12
+  if (signup) password.minLength = 7
   else password.removeAttribute('minlength')
   hint.hidden = !signup
   for (const button of modes) button.setAttribute('aria-pressed', button.dataset.accountMode === mode)

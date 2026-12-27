@@ -10,7 +10,7 @@ Use Node.js 22.13 or later (Node 24 recommended). In Windows PowerShell, open th
 
 Open http://127.0.0.1:3000 in a browser. Do not open index.html directly or use Live Server. No npm install is required. Ctrl+C stops the server. Restart after editing .env. A configured key is optional for manual generation.
 
-DataForge opens on the sign-in page. Create an account or sign in to open the workspace. On the local server, accounts use `.dataforge-accounts.sqlite` unless Supabase Auth is configured. On Vercel, accounts use Supabase Auth, so configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel Environment Variables. In Supabase **Authentication → URL Configuration**, set the Site URL to your deployed HTTPS URL and add its `/login` URL to Redirect URLs. Email/password sign-up must be enabled in the Supabase Auth provider settings.
+DataForge opens on the sign-in page. Create an account or sign in to open the workspace. New passwords must be at least 7 characters. On the local server, accounts use `.dataforge-accounts.sqlite` unless Supabase Auth is configured. On Vercel, accounts use Supabase Auth, so configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel Environment Variables. In Supabase **Authentication → URL Configuration**, set the Site URL to your deployed HTTPS URL and add its `/login` URL to Redirect URLs. Email/password sign-up must be enabled in the Supabase Auth provider settings.
 
 History saves up to 40 plans and seeds per account in the current browser. It is not synced across browsers or devices.
 

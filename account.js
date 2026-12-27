@@ -106,8 +106,8 @@ export function createAccountHandler(filename = defaultDatabase, env = {}) {
       if (address.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
         return send(400, { error: 'Enter a valid email address.' })
       }
-      if (typeof password !== 'string' || !password.length || password.length > 128 || (action === 'signup' && password.length < 12)) {
-        return send(400, { error: action === 'signup' ? 'Use a password with 12 to 128 characters.' : 'Enter your password.' })
+      if (typeof password !== 'string' || !password.length || password.length > 128 || (action === 'signup' && password.length < 7)) {
+        return send(400, { error: action === 'signup' ? 'Use a password with 7 to 128 characters.' : 'Enter your password.' })
       }
 
       if (supabase) return await supabase.authenticate(req, send, action, address, password)
