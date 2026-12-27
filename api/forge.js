@@ -34,8 +34,19 @@ export default async function handler(req,res){
  if(!aiEnabled)throw Error('Set GEMINI_API_KEY in .env and restart.')
  if(typeof prompt!=='string'||!prompt.trim()||prompt.length>3000||!Array.isArray(plan)||JSON.stringify(plan).length>35000)throw Error('Check prompt or schema length.')
  const rules='Return JSON only: {"plan":[{"name":"customers","count":100,"fields":[{"name":"id","kind":"id","pk":true}]}],"summary":"short explanation"}. Generate a complete replacement schema for a new request or edit the current schema for follow-ups. Preserve unrelated fields on edits. Use only these kinds: '+kinds.join(', ')+'. India locale. name means full name. Fields optionally take boolean pk,required,unique, numeric min,max (YYYY-MM-DD strings for dates), rule (comma-separated for choice, # padded row number, @ random uppercase, {i} index for format), ref like customers.id pointing to primary key. One pk per table. Max 100000 rows combined. Simple snake_case identifiers. Never output SQL or code. Explain unsupported requests in summary.'
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:rules}]},contents:[{parts:[{text:JSON.stringify({plan,prompt})}]}],generationConfig:{responseMimeType:'application/json'}})})
- if(!r.ok)throw Error('Gemini '+r.status+' — '+(r.status===429?'Quota reached. Try later.':r.status===404?'Check GEMINI_MODEL.':'Check API key and model access.'))
+ const requestBody=JSON.stringify({systemInstruction:{parts:[{text:rules}]},contents:[{parts:[{text:JSON.stringify({plan,prompt})}]}],generationConfig:{responseMimeType:'application/json'}})
+ let r
+ for(let attempt=0;attempt<3;attempt++){
+  r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'x-goog-api-key':key,'Content-Type':'application/json'},body:requestBody})
+  if(r.ok||![408,500,502,503,504].includes(r.status)||attempt===2)break
+  await new Promise(resolve=>setTimeout(resolve,500*(2**attempt)+Math.random()*250))
+ }
+ if(!r.ok){
+  const upstream=await r.json().catch(()=>null)
+  const detail=upstream?.error?.message
+  const message=r.status===429?'Quota or rate limit reached. Check Gemini usage and try again later.':r.status===404?'Check GEMINI_MODEL against Google\'s supported model list.':r.status>=500?'Gemini is temporarily unavailable after three attempts. Try again shortly.':detail||'Check the API key and model access.'
+  throw Error('Gemini '+r.status+' — '+message)
+ }
  const d=JSON.parse((await r.json()).candidates[0].content.parts.at(-1).text)
  check(d.plan);send({plan:d.plan,summary:String(d.summary||'Schema updated')})
  }catch(e){send({error:e.message},400)}

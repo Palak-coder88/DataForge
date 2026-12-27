@@ -9,15 +9,18 @@ let plan=starter(),seed=42,result,used,config={},timer,account=null
 function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,5500)}
 const accountReady = canUseAccounts
  ? requestAccount().then(({ user }) => {
-   account = user
-   if (user) {
-     $('account-email').textContent = user.email
-     $('account-email').title = user.email
-     $('account-email').hidden = false
-     $('account-action').textContent = 'Sign out'
+   if (!user) {
+     location.replace('/login')
+     return
    }
+   account = user
+   $('mode').textContent = 'Signed in workspace'
+   $('account-email').textContent = user.email
+   $('account-email').title = user.email
+   $('account-email').hidden = false
+   $('account-action').textContent = 'Sign out'
    $('account-controls').hidden = false
- }).catch(() => {})
+ }).catch(() => location.replace('/login'))
  : Promise.resolve()
 
 $('account-action').onclick = async () => {
@@ -86,7 +89,7 @@ $('example').onclick=()=>$('prompt').value='Create 500 customers with id, full_n
 $('ask').onclick=async()=>{
  if(!$('prompt').value.trim())return toast('Describe the data or a change first.')
  modal('<h2>Planning your schema…</h2><div class="pulse"></div>',true)
- try{let d=await api('ai',{plan,prompt:$('prompt').value});check(d.plan);plan=d.plan;$('reply').textContent=d.summary;$('prompt').value='';$('prompt').placeholder='Ask for a change to this schema…';setup();close();toast('Review your configuration, then generate.')}
+ try{let d=await api('ai',{plan,prompt:$('prompt').value});check(d.plan);plan=d.plan;$('reply').textContent=d.summary;$('prompt').value='';$('prompt').placeholder='Ask for a change to this schema…';setup();close();toast('Schema updated. Review it, then click Generate data.')}
  catch(e){close();toast(e.message)}
 }
 const historyKey=()=>account?`forge.history.local.${account.id}`:'forge.history.local'

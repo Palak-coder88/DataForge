@@ -14,7 +14,6 @@ const modeGroup = document.getElementById('account-modes')
 const activeSession = document.getElementById('active-session')
 const signOut = document.getElementById('landing-sign-out')
 const sessionError = document.getElementById('session-error')
-const guestEntry = document.getElementById('guest-entry')
 const modes = [...document.querySelectorAll('[data-account-mode]')]
 let mode, provider, setupMessage = ''
 
@@ -115,7 +114,6 @@ if (canUseAccounts) {
       description.textContent = `Signed in as ${user.email}.`
       modeGroup.hidden = true
       form.hidden = true
-      guestEntry.hidden = true
       activeSession.hidden = false
       return
     }
@@ -129,5 +127,5 @@ if (canUseAccounts) {
 } else {
   modeGroup.hidden = true
   form.hidden = true
-  description.textContent = 'You can use this deployment as a guest. Account sign-in is available on the local DataForge server.'
+  description.textContent = 'Account sign-in is unavailable on this connection. Open DataForge from its deployed HTTPS site or local server.'
 }

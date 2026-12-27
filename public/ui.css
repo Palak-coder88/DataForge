@@ -1,0 +1,135 @@
+/* Shared visual polish for the account flow and generator workspace. */
+:root { color-scheme: light; }
+body {
+  --bg: #f4f6fb;
+  --card: #fff;
+  --text: #17213b;
+  --muted: #66728b;
+  --line: #e0e5f0;
+  --wash: #f0edff;
+  --accent: #5945d5;
+  --green: #087b61;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -.01em;
+}
+body.dark { color-scheme: dark; }
+button, input, textarea, select { transition: border-color .16s ease, box-shadow .16s ease, background .16s ease, color .16s ease, transform .16s ease; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+
+.auth-page {
+  min-height: 100svh;
+  padding: clamp(18px, 5vw, 64px);
+  background: radial-gradient(ellipse at 8% 8%, #e4e0ff 0, transparent 38%), radial-gradient(ellipse at 96% 92%, #e0f1ef 0, transparent 34%), var(--bg);
+}
+.auth-shell {
+  width: min(100%, 1080px);
+  min-height: 650px;
+  padding: 9px;
+  overflow: hidden;
+  border-color: #dfe3ef;
+  border-radius: 28px;
+  box-shadow: 0 30px 90px #17213b18, 0 3px 12px #17213b08;
+}
+.auth-intro {
+  position: relative;
+  min-height: 630px;
+  padding: clamp(25px, 4.6vw, 54px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 82% 10%, #7862d7 0, transparent 38%), linear-gradient(145deg, #261d51 0%, #1b1a37 72%, #152b3a 100%);
+}
+.auth-intro::after {
+  position: absolute;
+  right: -130px;
+  bottom: -170px;
+  width: 390px;
+  height: 390px;
+  border: 1px solid #ffffff18;
+  border-radius: 50%;
+  box-shadow: 0 0 0 38px #ffffff08, 0 0 0 78px #ffffff05;
+  content: "";
+  pointer-events: none;
+}
+.auth-brand { position: relative; z-index: 1; font-size: 24px; letter-spacing: -.04em; }
+.auth-brand span { border-radius: 12px; background: linear-gradient(145deg, #8a75ff, #5945d5); box-shadow: 0 8px 24px #100c2e55; }
+.auth-illustration { z-index: 1; margin: auto; padding: 34px 0 20px; }
+.sample-table { border-color: #b5a6fa55; background: #211c42eF; box-shadow: 0 18px 45px #100d2990; }
+.sample-name { background: #392c68; }
+.auth-intro-copy { position: relative; z-index: 1; }
+.auth-eyebrow { display: block; margin-bottom: 12px; color: #c9baff; font-size: 11px; font-weight: 750; letter-spacing: .16em; }
+.auth-intro-copy strong { max-width: 14ch; font-size: clamp(29px, 3.2vw, 42px); letter-spacing: -.05em; }
+.auth-intro-copy p { max-width: 38ch; color: #d5d0e8; line-height: 1.65; }
+.auth-benefits { display: grid; gap: 9px; margin: 22px 0 0; padding: 0; list-style: none; color: #f2efff; font-size: 13px; }
+.auth-benefits li { display: flex; align-items: center; gap: 10px; }
+.auth-benefits span { color: #b8aaff; font: 700 11px/1 Consolas, monospace; }
+.auth-content { padding: clamp(25px, 5.5vw, 68px); }
+.auth-form-wrap { max-width: 380px; }
+.auth-switch { margin-bottom: 27px; padding: 4px; border-radius: 12px; }
+.auth-switch button { min-height: 39px; border-radius: 9px; }
+.auth-content h1 { margin: 0 0 8px; font-size: clamp(30px, 4vw, 39px); letter-spacing: -.055em; }
+.auth-content #account-description { margin: 0 0 27px; line-height: 1.6; }
+.auth-content form { gap: 9px; }
+.auth-content label { margin-top: 7px; font-size: 12px; letter-spacing: .01em; }
+.auth-content label[for="account-password"] { margin-top: 11px; }
+.auth-content input { min-height: 49px; border-radius: 10px; padding: 11px 13px; }
+.auth-password button { right: 6px; border-radius: 7px; }
+.auth-content #account-submit { min-height: 49px; margin-top: 15px; border-radius: 10px; background: linear-gradient(135deg, #684fe4, #5138c8); box-shadow: 0 7px 18px #5945d52b; }
+.auth-content #account-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 22px #5945d53d; }
+.auth-security { margin: 18px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+.auth-guest { display: none; }
+.auth-session { margin-top: 22px; }
+.auth-continue { border-radius: 10px; background: linear-gradient(135deg, #684fe4, #5138c8); }
+
+body:not(.auth-page) aside {
+  width: 232px;
+  padding: 24px 15px;
+  background: color-mix(in srgb, var(--card) 94%, var(--wash));
+  box-shadow: 5px 0 22px #17213b05;
+}
+body:not(.auth-page) .brand { padding-bottom: 28px; font-size: 22px; }
+body:not(.auth-page) .brand b { background: linear-gradient(145deg, #8069f3, #5138c8); box-shadow: 0 5px 12px #5945d52b; }
+body:not(.auth-page) aside button { min-height: 42px; border-radius: 10px; }
+body:not(.auth-page) aside button.active { font-weight: 700; }
+body:not(.auth-page) main { margin-left: 232px; padding-right: clamp(22px, 5.5vw, 82px); padding-left: clamp(22px, 5.5vw, 82px); }
+body:not(.auth-page) header { position: sticky; top: 0; z-index: 5; height: 66px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(16px); }
+body:not(.auth-page) section, body:not(.auth-page) #generate { max-width: 1080px; }
+body:not(.auth-page) h1 { margin-top: 37px; font-size: clamp(30px, 3vw, 38px); letter-spacing: -.055em; }
+body:not(.auth-page) h2 { letter-spacing: -.035em; }
+body:not(.auth-page) article { border-radius: 18px; box-shadow: 0 8px 24px #17213b08; }
+body:not(.auth-page) .hero { padding: clamp(18px, 2.4vw, 27px); background: radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--wash) 84%, transparent), transparent 58%), var(--card); }
+body:not(.auth-page) .hero textarea { min-height: 122px; border-radius: 12px; line-height: 1.6; }
+body:not(.auth-page) .config { min-height: 88px; border-bottom: 1px solid var(--line); }
+body:not(.auth-page) .config:last-of-type { border-bottom: 0; }
+body:not(.auth-page) button.primary { border-radius: 10px; background: linear-gradient(135deg, #684fe4, #5138c8); box-shadow: 0 7px 18px #5945d52b; }
+body:not(.auth-page) button.primary:hover { background: linear-gradient(135deg, #755ff0, #5941d0); }
+body:not(.auth-page) input, body:not(.auth-page) textarea, body:not(.auth-page) select { border-radius: 10px; }
+body:not(.auth-page) input:focus-visible, body:not(.auth-page) textarea:focus-visible, body:not(.auth-page) select:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+body:not(.auth-page) #reply:not(:empty) { padding: 11px 13px; border: 1px solid color-mix(in srgb, var(--green) 24%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--green) 6%, var(--card)); color: var(--text); }
+body:not(.auth-page) .account-controls span { max-width: min(220px, 27vw); padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 12px; }
+body:not(.auth-page) .account-controls button { border-radius: 8px; }
+body:not(.auth-page) #toast { z-index: 20; border: 1px solid #ffffff18; border-radius: 13px; font-weight: 600; line-height: 1.5; }
+body:not(.auth-page) dialog { border-radius: 18px; box-shadow: 0 30px 90px #10152940; }
+
+@media (max-width: 760px) {
+  .auth-page { padding: 13px; }
+  .auth-shell { min-height: 0; padding: 7px; border-radius: 21px; }
+  .auth-intro { min-height: 0; padding: 19px 20px; border-radius: 15px; }
+  .auth-brand { font-size: 20px; }
+  .auth-illustration, .auth-intro-copy { display: none; }
+  .auth-content { padding: 26px 17px; }
+  .auth-switch { margin-bottom: 23px; }
+  .auth-content #account-description { margin-bottom: 20px; }
+  body:not(.auth-page) aside { position: sticky; inset: 0 0 auto; z-index: 10; width: 100%; padding: 10px 12px 6px; border-right: 0; border-bottom: 1px solid var(--line); box-shadow: 0 5px 18px #17213b08; }
+  body:not(.auth-page) .brand { padding: 0 2px 7px; font-size: 17px; }
+  body:not(.auth-page) aside small { display: none; }
+  body:not(.auth-page) nav { display: flex; gap: 4px; margin: 0; padding: 0 0 2px; overflow-x: auto; scrollbar-width: thin; }
+  body:not(.auth-page) aside button { flex: 0 0 auto; width: auto; min-height: 36px; margin: 0; padding: 7px 10px; font-size: 12px; white-space: nowrap; }
+  body:not(.auth-page) footer { position: absolute; top: 7px; right: 10px; margin: 0; padding: 0; border: 0; }
+  body:not(.auth-page) footer button { width: auto; margin: 0; padding: 5px 8px; font-size: 12px; }
+  body:not(.auth-page) main { margin: 0; padding: 0 16px 32px; }
+  body:not(.auth-page) header { top: 0; height: 49px; }
+  body:not(.auth-page) h1 { margin-top: 25px; }
+  body:not(.auth-page) .config { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 14px 0; }
+  body:not(.auth-page) .config > div { grid-column: 1 / -1; }
+  body:not(.auth-page) .account-controls { gap: 5px; }
+  body:not(.auth-page) .account-controls span { max-width: 40vw; }
+}

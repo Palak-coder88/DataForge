@@ -7,8 +7,18 @@ function identity(value) {
   return { id: value.id, email: value.email }
 }
 
-function sessionCookie(token, age) {
-  return `${cookieName}=${token}; Max-Age=${age}; Path=/api/account; HttpOnly; SameSite=Strict`
+function sessionCookie(token, age, req) {
+  const forwarded = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim()
+  const secure = forwarded === 'https' ? '; Secure' : ''
+  return `${cookieName}=${token}; Max-Age=${age}; Path=/api/account; HttpOnly; SameSite=Lax${secure}`
+}
+
+function siteOrigin(req) {
+  const host = req.headers['x-forwarded-host'] || req.headers.host
+  const forwarded = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim()
+  const localHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host || '')
+  const protocol = forwarded ? (forwarded === 'https' ? 'https' : 'http') : (localHost ? 'http' : 'https')
+  return `${protocol}://${host}`
 }
 
 function readToken(req) {
@@ -32,7 +42,7 @@ export function createSupabaseAccountService(env) {
   if (!url && !key) return null
 
   const ready = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(url || '') && /^sb_publishable_[\w-]+$/.test(key || '')
-  const setupMessage = 'Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env, then restart DataForge.'
+  const setupMessage = 'Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in your environment variables, then restart or redeploy DataForge.'
   const session = { provider: 'supabase', ready }
 
   async function call(path, { body, token, method } = {}) {
@@ -61,7 +71,7 @@ export function createSupabaseAccountService(env) {
       const result = await call('/user', { token }).catch(() => null)
       if (!result) return unavailable(send)
       if (result.status === 401 || result.status === 403) {
-        return send(200, { ...session, user: null }, { 'Set-Cookie': sessionCookie('', 0) })
+        return send(200, { ...session, user: null }, { 'Set-Cookie': sessionCookie('', 0, req) })
       }
       const user = identity(result.data)
       if (!result.ok || !user) return unavailable(send)
@@ -71,7 +81,7 @@ export function createSupabaseAccountService(env) {
     async authenticate(req, send, action, email, password) {
       if (!ready) return send(503, { error: setupMessage })
       const signup = action === 'signup'
-      const redirectTo = encodeURIComponent(`http://${req.headers.host}/login`)
+      const redirectTo = encodeURIComponent(`${siteOrigin(req)}/login`)
       const path = signup ? `/signup?redirect_to=${redirectTo}` : '/token?grant_type=password'
       const result = await call(path, { body: { email, password } }).catch(() => null)
       if (!result) return unavailable(send)
@@ -93,13 +103,13 @@ export function createSupabaseAccountService(env) {
       if (!user || typeof token !== 'string' || token.length > 3500 || !jwtPattern.test(token) || !Number.isSafeInteger(age) || age <= 0) {
         return unavailable(send)
       }
-      return send(signup ? 201 : 200, { user }, { 'Set-Cookie': sessionCookie(token, age) })
+      return send(signup ? 201 : 200, { user }, { 'Set-Cookie': sessionCookie(token, age, req) })
     },
 
     async logout(req, send) {
       const token = readToken(req)
       if (ready && token) await call('/logout?scope=local', { token, method: 'POST' }).catch(() => {})
-      return send(200, { ...session, user: null }, { 'Set-Cookie': sessionCookie('', 0) })
+      return send(200, { ...session, user: null }, { 'Set-Cookie': sessionCookie('', 0, req) })
     }
   }
 }

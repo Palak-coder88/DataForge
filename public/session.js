@@ -1,4 +1,4 @@
-export const canUseAccounts = ['127.0.0.1', 'localhost'].includes(location.hostname)
+export const canUseAccounts = location.protocol === 'https:' || ['127.0.0.1', 'localhost'].includes(location.hostname)
 
 export async function requestAccount(action, fields = {}) {
   const options = action ? {

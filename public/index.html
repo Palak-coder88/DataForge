@@ -6,6 +6,7 @@
   <title>Sign in · DataForge</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/login.css">
+  <link rel="stylesheet" href="/ui.css">
 </head>
 <body class="auth-page">
   <main class="auth-shell">
@@ -27,8 +28,14 @@
         </div>
       </div>
       <div class="auth-intro-copy">
-        <strong>Generate linked test data.</strong>
-        <p>Design a schema, preview the rows, and export your dataset.</p>
+        <span class="auth-eyebrow">YOUR DATA WORKBENCH</span>
+        <strong>Build reliable test data, faster.</strong>
+        <p>Shape a schema, generate connected sample records, and review every result before export.</p>
+        <ul class="auth-benefits">
+          <li><span>01</span> Model related tables</li>
+          <li><span>02</span> Validate generated records</li>
+          <li><span>03</span> Export CSV, JSON, SQL, or XLSX</li>
+        </ul>
       </div>
     </div>
 
@@ -62,7 +69,7 @@
           <p id="session-error" role="alert" hidden></p>
         </div>
 
-        <a id="guest-entry" class="auth-guest" href="/workspace">Continue as guest <span aria-hidden="true">↗</span></a>
+        <p class="auth-security">Your account keeps your workspace tied to you on this device.</p>
       </div>
     </section>
   </main>

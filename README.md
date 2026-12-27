@@ -10,9 +10,9 @@ Use Node.js 22.13 or later (Node 24 recommended). In Windows PowerShell, open th
 
 Open http://127.0.0.1:3000 in a browser. Do not open index.html directly or use Live Server. No npm install is required. Ctrl+C stops the server. Restart after editing .env. A configured key is optional for manual generation.
 
-DataForge opens on the sign-in page. Sign in, create an account, or choose **Continue as guest** to open the workspace. If you already have an active session, choose **Open workspace**. With no Supabase Auth settings, the local server uses `.dataforge-accounts.sqlite` for local accounts. When a Supabase project is configured, sign-in and sign-up use Supabase Auth. Hosted Vercel deployments run in guest mode.
+DataForge opens on the sign-in page. Create an account or sign in to open the workspace. On the local server, accounts use `.dataforge-accounts.sqlite` unless Supabase Auth is configured. On Vercel, accounts use Supabase Auth, so configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in Vercel Environment Variables. In Supabase **Authentication → URL Configuration**, set the Site URL to your deployed HTTPS URL and add its `/login` URL to Redirect URLs. Email/password sign-up must be enabled in the Supabase Auth provider settings.
 
-History saves up to 40 plans and seeds per account or guest in the current browser. Sign out to return to guest history. Local accounts and their saved runs stay associated with the original local account when you switch to Supabase Auth.
+History saves up to 40 plans and seeds per account in the current browser. It is not synced across browsers or devices.
 
 ### Store user IDs in Supabase
 
@@ -37,9 +37,11 @@ Create a fresh Supabase test project and run `supabase-setup.sql` once in its SQ
 Generate rows with `example.sql` or the built-in customers example. In Preview, click **Insert all tables into Supabase**, confirm, and check the Supabase table editor. The local server inserts parent tables first in batches of 250. Existing keys will conflict. Completed batches remain if a later batch fails, so check the database before retrying. Use distinct ID ranges for later runs.
 
 ## 5. Deploy on Vercel
-Push the extracted project root to a private Git repository without `.env`. In Vercel import the repository as Other. Keep `api/` and `public/` in the same project root. No build command is necessary. The output directory is `public`. Deploy and test generation and downloads.
+Push the extracted project root to a Git repository without `.env`. In Vercel import the repository as Other. Keep `api/` and `public/` in the same project root. No build command is necessary. The output directory is `public`.
 
-Hosted Gemini is off by default. If your deployment restricts access to trusted viewers, set `ENABLE_HOSTED_GEMINI=true` and `GEMINI_API_KEY` in Vercel, then redeploy. Anyone with access to an enabled deployment can use its Gemini quota. Use the local server for direct Supabase inserts or export SQL from the hosted app.
+For account registration and sign-in, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as Vercel Environment Variables. For Gemini, add `ENABLE_HOSTED_GEMINI=true` and `GEMINI_API_KEY`. Keep API keys in Vercel, never in Git. Redeploy after adding or changing environment variables. Then test account creation, sign-in, generation, and downloads.
+
+Anyone who can create an account on an enabled public deployment can use its Gemini quota. Monitor usage and keep the API key in Vercel. Use the local server for direct Supabase inserts or export SQL from the hosted app.
 
 ## Scope
 India-focused sample dictionaries, linked names/emails and city/state/postal/address values. No general business-rule interpreter. Required fields are filled, optional fields may also be populated. Duplicate validation applies to unique and primary fields. The first 50 issues are shown. The format generator supports index and letter placeholders, not arbitrary regex. Simple CREATE TABLE only, single-column references, no cycles or composite keys. Review inferred types, length, defaults and SQL-specific constraints manually. Uploaded SQL is never executed. Use simple lowercase column names for Supabase.
